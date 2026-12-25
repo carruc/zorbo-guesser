@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "title": "Where Were We?",
+    "subtitle": "A 10-round photo guessing game for Dad",
+    "greeting": "Ten memories, from our easiest clues to the trickiest ones. Every round hides a little more of the photo — trust your memory and drop a pin on the map!",
+    "scoreScaleKm": 2000
+  },
+  "rounds": [
+    {
+      "id": 1,
+      "title": "May 28, 2005 (needs pin)",
+      "date": "May 28, 2005",
+      "note": "",
+      "lat": null,
+      "lng": null,
+      "needsAnnotation": true,
+      "maskPercent": 0,
+      "photos": [
+        "photos/imported/img-08.jpg",
+        "photos/imported/img-09.jpg",
+        "photos/imported/img-10.jpg",
+        "photos/imported/img-11.jpg"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Aug 07, 2009 (needs pin)",
+      "date": "Aug 07, 2009",
+      "note": "",
+      "lat": null,
+      "lng": null,
+      "needsAnnotation": true,
+      "maskPercent": 9,
+      "photos": [
+        "photos/imported/img-23.jpg",
+        "photos/imported/img-24.jpg",
+        "photos/imported/img-25.jpg"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Oct 29, 2011 (needs pin)",
+      "date": "Oct 29, 2011",
+      "note": "",
+      "lat": null,
+      "lng": null,
+      "needsAnnotation": true,
+      "maskPercent": 18,
+      "photos": [
+        "photos/imported/img-15.jpg",
+        "photos/imported/img-16.jpg",
+        "photos/imported/img-17.jpg"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Apr 29, 2012 (needs pin)",
+      "date": "Apr 29, 2012",
+      "note": "",
+      "lat": null,
+      "lng": null,
+      "needsAnnotation": true,
+      "maskPercent": 27,
+      "photos": [
+        "photos/imported/img-12.jpg",
+        "photos/imported/img-13.jpg",
+        "photos/imported/img-14.jpg",
+        "photos/imported/img-33.jpg",
+        "photos/imported/img-34.jpg"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Dolomites (Dec 2022)",
+      "date": "Dec 07, 2022",
+      "note": "",
+      "lat": 46.569992,
+      "lng": 11.933728,
+      "needsAnnotation": false,
+      "maskPercent": 36,
+      "photos": [
+        "photos/imported/img-47.jpg"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Southern Sardinia (Apr 2023)",
+      "date": "Apr 26, 2023",
+      "note": "",
+      "lat": 38.891294,
+      "lng": 8.874331,
+      "needsAnnotation": false,
+      "maskPercent": 44,
+      "photos": [
+        "photos/imported/img-50.jpg",
+        "photos/imported/img-51.jpg"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Dolomites (Mar 2024)",
+      "date": "Mar 07, 2024",
+      "note": "",
+      "lat": 46.293594,
+      "lng": 11.787258,
+      "needsAnnotation": false,
+      "maskPercent": 53,
+      "photos": [
+        "photos/imported/img-53.jpg",
+        "photos/imported/img-54.jpg"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Key West, Florida",
+      "date": "Aug 02, 2024",
+      "note": "",
+      "lat": 24.559167,
+      "lng": -81.805842,
+      "needsAnnotation": false,
+      "maskPercent": 62,
+      "photos": [
+        "photos/imported/img-56.jpg"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Vicenza, Italy",
+      "date": "Dec 24, 2025",
+      "note": "",
+      "lat": 45.550192,
+      "lng": 11.540225,
+      "needsAnnotation": false,
+      "maskPercent": 71,
+      "photos": [
+        "photos/imported/img-57.jpg"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Coral Gables, Florida",
+      "date": "Sep 27, 2026",
+      "note": "",
+      "lat": 25.733367,
+      "lng": -80.266986,
+      "needsAnnotation": false,
+      "maskPercent": 80,
+      "photos": [
+        "photos/imported/img-58.jpg"
+      ]
+    }
+  ]
+}

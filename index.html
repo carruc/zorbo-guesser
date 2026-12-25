@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where Were We?</title>
+  <meta name="description" content="A heartfelt photo guessing game for Dad — guess where each memory was made." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>" />
+
+  <!-- Leaflet 1.9.4 + OpenStreetMap tiles via CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Google Fonts (system-font fallbacks in CSS if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main id="app">
+
+    <!-- ================= START SCREEN ================= -->
+    <section id="screen-start" class="screen active" aria-label="Start screen">
+      <div class="start-card card">
+        <p class="eyebrow">A photo guessing game for Dad</p>
+        <h1 id="game-title">Where Were We?</h1>
+        <p id="game-subtitle" class="subtitle"></p>
+        <p id="game-greeting" class="greeting"></p>
+
+        <div class="chips">
+          <span class="chip" id="chip-rounds">10 Rounds</span>
+          <span class="chip">🫣 Progressive Masks</span>
+          <span class="chip" id="chip-max">Max 50,000 pts</span>
+        </div>
+
+        <p id="skip-notice" class="notice hidden"></p>
+
+        <label class="shuffle" for="shuffle-checkbox">
+          <input type="checkbox" id="shuffle-checkbox" />
+          <span>Shuffle round order</span>
+        </label>
+
+        <button id="btn-start" class="btn btn-primary btn-lg" type="button">▶&nbsp; Start Game</button>
+
+        <a class="annotate-link" href="annotate.html">✏️ Customize / Annotate Photos</a>
+      </div>
+      <p id="load-error" class="notice error hidden" role="alert"></p>
+    </section>
+
+    <!-- ================= ROUND SCREEN ================= -->
+    <section id="screen-round" class="screen" aria-label="Round screen">
+      <header class="hud">
+        <span class="hud-round" id="hud-round">Round 1 / 10</span>
+        <span class="chip chip-mask" id="hud-mask">10% Hidden</span>
+        <div class="hud-progress" aria-hidden="true">
+          <div class="hud-progress-fill" id="hud-progress-fill"></div>
+        </div>
+        <span class="hud-score" id="hud-score">0 pts</span>
+      </header>
+
+      <div class="round-layout">
+        <!-- Photo panel -->
+        <div class="photo-panel card">
+          <div class="photo-stage" id="photo-stage">
+            <canvas id="photo-canvas" title="Click to zoom"></canvas>
+            <span class="photo-count hidden" id="photo-count">Photo 1 of 3</span>
+          </div>
+          <div class="photo-controls">
+            <button id="btn-prev-photo" class="btn btn-ghost btn-sm" type="button" aria-label="Previous photo">← Prev</button>
+            <div class="thumbs" id="thumb-strip"></div>
+            <button id="btn-next-photo" class="btn btn-ghost btn-sm" type="button" aria-label="Next photo">Next →</button>
+          </div>
+        </div>
+
+        <!-- Map panel -->
+        <div class="map-panel card" id="map-panel">
+          <div class="map-toolbar">
+            <p class="map-instruction" id="map-instruction">Click the map to place your pin</p>
+            <div class="map-toolbar-buttons">
+              <button id="btn-expand-map" class="btn btn-ghost btn-sm" type="button">⤢ Expand Map</button>
+              <button id="btn-close-map" class="btn btn-primary btn-sm" type="button">✕ Close</button>
+            </div>
+          </div>
+          <div id="map"></div>
+          <button id="btn-submit" class="btn btn-primary btn-block" type="button" disabled>Submit Guess</button>
+        </div>
+      </div>
+
+      <!-- Result overlay -->
+      <div id="result-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Round result">
+        <div class="result-card card">
+          <p class="result-kicker">Round <span id="result-round-num">1</span> — where were we?</p>
+          <h2 id="result-title">Location</h2>
+          <p class="result-date" id="result-date"></p>
+          <div class="result-stats">
+            <div class="stat">
+              <span class="stat-label">Score</span>
+              <span class="stat-value score" id="result-score">+0 pts</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">You were</span>
+              <span class="stat-value" id="result-distance">—</span>
+            </div>
+          </div>
+          <p class="result-note" id="result-note"></p>
+          <button id="btn-next-round" class="btn btn-primary btn-lg btn-block" type="button">Next Round →</button>
+          <p class="kbd-hint">Press <kbd>Enter</kbd> to continue · <kbd>←</kbd><kbd>→</kbd> to browse photos</p>
+        </div>
+      </div>
+
+      <!-- Lightbox (click photo to zoom; still masked while guessing) -->
+      <div id="lightbox" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Photo zoom">
+        <canvas id="lightbox-canvas"></canvas>
+        <button id="btn-close-lightbox" class="btn btn-ghost lightbox-close" type="button">✕ Close (Esc)</button>
+      </div>
+    </section>
+
+    <!-- ================= RESULTS SCREEN ================= -->
+    <section id="screen-results" class="screen" aria-label="Final results">
+      <div class="results-hero card">
+        <p class="eyebrow">Final score</p>
+        <h2 class="final-score-line"><span id="final-score">0</span><span class="of"> / <span id="final-max">50,000</span></span></h2>
+        <div class="rating-badge" id="rating-badge">🏆</div>
+        <p class="rating-message" id="rating-message"></p>
+      </div>
+
+      <div class="summary-layout">
+        <div class="card summary-map-card">
+          <div id="summary-map"></div>
+        </div>
+        <div class="round-cards" id="round-cards"></div>
+      </div>
+
+      <div class="results-actions">
+        <button id="btn-play-again" class="btn btn-primary btn-lg" type="button">↻ Play Again</button>
+      </div>
+    </section>
+
+  </main>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/mask.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
