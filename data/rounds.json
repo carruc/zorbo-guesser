@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Where Were We?",
-    "subtitle": "A 10-round photo guessing game for Dad",
-    "greeting": "Ten memories, from our easiest clues to the trickiest ones. Every round hides a little more of the photo — trust your memory and drop a pin on the map!",
+    "title": "Zorbo-Guesser!",
+    "subtitle": "Dieci round per capire dov'eravamo!",
+    "greeting": "",
     "scoreScaleKm": 2000
   },
   "rounds": [
