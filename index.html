@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Where Were We?</title>
+  <title>Zorbo-Guesser!</title>
   <meta name="description" content="A heartfelt photo guessing game for Dad — guess where each memory was made." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>" />
 
@@ -23,18 +23,8 @@
     <!-- ================= START SCREEN ================= -->
     <section id="screen-start" class="screen active" aria-label="Start screen">
       <div class="start-card card">
-        <p class="eyebrow">A photo guessing game for Dad</p>
-        <h1 id="game-title">Where Were We?</h1>
-        <p id="game-subtitle" class="subtitle"></p>
-        <p id="game-greeting" class="greeting"></p>
-
-        <div class="chips">
-          <span class="chip" id="chip-rounds">10 Rounds</span>
-          <span class="chip">🫣 Progressive Masks</span>
-          <span class="chip" id="chip-max">Max 50,000 pts</span>
-        </div>
-
-        <p id="skip-notice" class="notice hidden"></p>
+        <h1 id="game-title">Zorbo-Guesser!</h1>
+        <p id="game-subtitle" class="subtitle">Dieci round per capire dov'eravamo!</p>
 
         <label class="shuffle" for="shuffle-checkbox">
           <input type="checkbox" id="shuffle-checkbox" />
@@ -42,8 +32,6 @@
         </label>
 
         <button id="btn-start" class="btn btn-primary btn-lg" type="button">▶&nbsp; Start Game</button>
-
-        <a class="annotate-link" href="annotate.html">✏️ Customize / Annotate Photos</a>
       </div>
       <p id="load-error" class="notice error hidden" role="alert"></p>
     </section>
