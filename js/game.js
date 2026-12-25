@@ -134,14 +134,16 @@
     els.gameTitle.textContent = state.meta.title;
     els.gameSubtitle.textContent = state.meta.subtitle;
     els.gameSubtitle.classList.toggle('hidden', !state.meta.subtitle);
-    els.gameGreeting.textContent = state.meta.greeting;
-    els.gameGreeting.classList.toggle('hidden', !state.meta.greeting);
+    if (els.gameGreeting) {
+      els.gameGreeting.textContent = state.meta.greeting;
+      els.gameGreeting.classList.toggle('hidden', !state.meta.greeting);
+    }
 
     var n = state.rounds.length;
-    els.chipRounds.textContent = n + (n === 1 ? ' Round' : ' Rounds');
-    els.chipMax.textContent = 'Max ' + fmt(n * 5000) + ' pts';
+    if (els.chipRounds) els.chipRounds.textContent = n + (n === 1 ? ' Round' : ' Rounds');
+    if (els.chipMax) els.chipMax.textContent = 'Max ' + fmt(n * 5000) + ' pts';
 
-    if (state.skipped > 0) {
+    if (els.skipNotice && state.skipped > 0) {
       els.skipNotice.textContent = 'ℹ️ ' + state.skipped + ' round' + (state.skipped > 1 ? 's were' : ' was') +
         ' skipped (missing map coordinates).';
       els.skipNotice.classList.remove('hidden');
